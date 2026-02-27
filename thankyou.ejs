@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .thankyou-container {
+      max-width: 700px;
+      width: 90%;
+      margin: 0 auto;
+      background: rgba(10, 10, 15, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 50px;
+      text-align: center;
+    }
+
+    .success-icon {
+      font-size: 5rem;
+      margin-bottom: 20px;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .thankyou-container h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--p1), var(--pk));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .thankyou-container p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+    }
+
+    .user-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      color: white;
+      margin: 30px 0;
+      padding: 20px;
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid var(--p1);
+      border-radius: 15px;
+      word-break: break-word;
+    }
+
+    .response-timeline {
+      display: flex;
+      justify-content: space-between;
+      margin: 40px 0;
+      padding: 20px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .timeline-item {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+
+    .timeline-item:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--p1);
+      font-size: 1.2rem;
+    }
+
+    .timeline-item .step {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .timeline-item .time {
+      font-family: 'Syne', sans-serif;
+      color: white;
+      font-weight: 600;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      border-radius: 10px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      letter-spacing: 1px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--p1), var(--pk));
+      color: white;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--p1);
+      background: rgba(139, 92, 246, 0.1);
+    }
+
+    @media (max-width: 600px) {
+      .thankyou-container {
+        padding: 30px 20px;
+      }
+
+      .thankyou-container h1 {
+        font-size: 2rem;
+      }
+
+      .response-timeline {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .timeline-item:not(:last-child)::after {
+        content: '↓';
+        bottom: -20px;
+        top: auto;
+        right: 50%;
+        transform: translateX(50%);
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+    <div class="thankyou-container">
+      <span class="success-icon">✓</span>
+
+      <h1>Message Received</h1>
+
+      <p>Your strategic communication has been encrypted and transmitted to our command center.</p>
+
+      <div class="user-name">
+        <%= name %>
+      </div>
+
+      <div class="response-timeline">
+        <div class="timeline-item">
+          <span class="step">STEP 01</span>
+          <span class="time">Acknowledgment</span>
+          <span style="display: block; color: var(--muted); font-size: 0.9rem;">Immediate</span>
+        </div>
+        <div class="timeline-item">
+          <span class="step">STEP 02</span>
+          <span class="time">Analysis</span>
+          <span style="display: block; color: var(--muted); font-size: 0.9rem;">4-8 hours</span>
+        </div>
+        <div class="timeline-item">
+          <span class="step">STEP 03</span>
+          <span class="time">Response</span>
+          <span style="display: block; color: var(--muted); font-size: 0.9rem;">Within 24h</span>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <a href="/" class="btn btn-primary">Return to Operations</a>
+        <a href="/contact" class="btn btn-secondary">Send Another Message</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/animations.js"></script>
+</body>
+
+</html>

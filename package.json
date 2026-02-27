@@ -1,0 +1,14 @@
+{
+  "name": "conneto",
+  "version": "1.0.0",
+  "description": "Conneto Internship Portal",
+  "main": "server.js",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "dotenv": "^16.4.5"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
